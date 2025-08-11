@@ -1,0 +1,192 @@
+/* --- Paleta de Colores UNAM --- */
+:root {
+  --azul-unam: #002b7a;
+  --dorado-unam: #d59f0f;
+  --blanco: #ffffff;
+  --gris-claro: #f5f5f5;
+  --negro: #000000;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: var(--gris-claro); /* Fondo general gris claro */
+}
+
+/* --- Estilos del Header --- */
+.header {
+  display: flex;
+  align-items: center;
+  padding: 15px 25px;
+  background-color: var(--blanco);
+  position: relative;
+  gap: 25px;
+  justify-content: flex-start;
+}
+
+/* --- Estilos de los Logos --- */
+.logos {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo-uusmb {
+  display: flex;
+  align-items: center;
+}
+
+.logo-unam {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+.logos img {
+  height: 55px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* --- Botón de Menú (Hamburguesa) --- */
+.menu-btn {
+  background: var(--blanco); /* Fondo azul UNAM */
+  display: flex;
+  flex-direction: column;
+  width: 35px;
+  height: 35px;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 101; /* Asegura que esté por encima del menú */
+}
+
+.menu-btn span {
+  height: 4px;
+  background: var(--negro); /* Líneas blancas para contrastar */
+  margin: 4px 0;
+  border-radius: 2px;
+  transition: 0.3s ease-in-out;
+}
+
+/* --- Menú Desplegable --- */
+.menu {
+  display: none; /* Oculto por defecto */
+  position: absolute;
+  top: 85px; /* Posición justo debajo del header (55px logo + 15px padding*2) */
+  left: 25px; /* Alineado a la izquierda con el padding del header */
+  background: var(--blanco);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  min-width: 180px;
+  z-index: 100;
+  overflow: hidden; /* Para que los bordes redondeados se apliquen a los 'a' */
+}
+
+.menu.active {
+  display: block; /* Se muestra al hacer clic */
+  margin-top: 15px;
+}
+
+.menu a {
+  display: block;
+  padding: 15px 20px;
+  color: var(--azul-unam); /* Texto de enlaces en azul UNAM */
+  text-decoration: none;
+  border-bottom: 1px solid #eee;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.menu a:last-child {
+  border-bottom: none;
+}
+
+/* Efecto hover con el color dorado */
+.menu a:hover {
+  background-color: var(--azul-unam);
+  color: var(--dorado-unam);
+}
+
+/* --- Simulación de Contenido --- */
+main {
+  min-height: 70vh;
+  padding: 40px 0 80px 0;
+  box-sizing: border-box;
+}
+
+.contenido-demo {
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--blanco);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+  padding: 32px 24px;
+}
+
+.contenido-demo h1 {
+  color: var(--azul-unam);
+  margin-top: 0;
+}
+
+.tarjetas {
+  display: flex;
+  gap: 24px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+.tarjeta {
+  flex: 1 1 220px;
+  background: var(--gris-claro);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  min-width: 200px;
+}
+
+.tarjeta h2 {
+  margin-top: 0;
+  color: var(--dorado-unam);
+}
+
+/* --- Footer Fijo Abajo --- */
+footer {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  background: var(--azul-unam);
+  color: var(--blanco);
+  text-align: center;
+  padding: 15px 0 10px 0;
+  font-size: 1rem;
+  z-index: 200;
+}
+
+footer a {
+  color: var(--dorado-unam);
+  text-decoration: underline;
+}
+
+/* --- Media Query para Móviles --- */
+@media (max-width: 600px) {
+  .header {
+    padding: 10px 15px;
+    gap: 15px;
+  }
+
+  .logos img {
+    height: 45px;
+  }
+
+  .menu {
+    top: 75px;
+    left: 15px;
+  }
+
+  .tarjetas {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
